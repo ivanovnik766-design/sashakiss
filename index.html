@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8f6" />
+  <title>Для Саши ♡</title>
+
+  <style>
+    :root {
+      --cream: #fffaf7;
+      --paper: rgba(255, 255, 255, 0.76);
+      --ink: #332c35;
+      --muted: #8b7d89;
+      --rose: #e88e9d;
+      --rose-dark: #c9687b;
+      --peach: #f7c7b9;
+      --lavender: #dcd2ec;
+      --line: rgba(98, 69, 84, 0.12);
+      --shadow: 0 24px 70px rgba(105, 65, 82, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(247, 199, 185, 0.45), transparent 28%),
+        radial-gradient(circle at 91% 12%, rgba(220, 210, 236, 0.48), transparent 25%),
+        linear-gradient(145deg, #fffaf7 0%, #fff7f5 48%, #faf8ff 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(rgba(110, 75, 94, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 75, 94, 0.025) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 70px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-heart {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: white;
+      font-size: 14px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 7px 18px rgba(232, 142, 157, 0.32);
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 74px;
+      align-items: center;
+      min-height: 570px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--rose-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(54px, 7vw, 92px);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.94;
+    }
+
+    h1 em {
+      color: var(--rose-dark);
+      font-style: normal;
+    }
+
+    .hero-text {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--rose-dark);
+      box-shadow: 0 13px 27px rgba(201, 104, 123, 0.25);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 17px 32px rgba(201, 104, 123, 0.35);
+    }
+
+    .button-secondary {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--line);
+    }
+
+    .button-secondary:hover {
+      background: white;
+    }
+
+    .love-card {
+      position: relative;
+      min-height: 440px;
+      display: grid;
+      place-items: center;
+    }
+
+    .card-backdrop {
+      position: absolute;
+      inset: 27px 4px 0;
+      border-radius: 44% 44% 35% 35%;
+      transform: rotate(4deg);
+      background: linear-gradient(135deg, rgba(249, 213, 204, 0.86), rgba(226, 216, 241, 0.78));
+    }
+
+    .card-main {
+      position: relative;
+      width: min(100%, 380px);
+      padding: 48px 42px 42px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 42px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transform: rotate(-3deg);
+    }
+
+    .card-main::after {
+      content: "♡";
+      position: absolute;
+      top: 22px;
+      right: 29px;
+      color: rgba(201, 104, 123, 0.28);
+      font-family: Georgia, serif;
+      font-size: 28px;
+    }
+
+    .big-heart {
+      display: grid;
+      place-items: center;
+      width: 106px;
+      height: 106px;
+      margin: 0 auto 25px;
+      color: white;
+      font-size: 48px;
+      line-height: 1;
+      border-radius: 40% 60% 55% 45%;
+      background: linear-gradient(140deg, #eea4af, #d9778b);
+      box-shadow:
+        0 19px 38px rgba(208, 111, 132, 0.28),
+        inset 5px 7px 12px rgba(255, 255, 255, 0.28);
+      animation: heartbeat 2.7s ease-in-out infinite;
+    }
+
+    .card-main h2 {
+      margin-bottom: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      font-weight: 400;
+    }
+
+    .card-main p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .tiny-line {
+      display: block;
+      width: 48px;
+      height: 1px;
+      margin: 24px auto 0;
+      background: var(--rose);
+    }
+
+    .floating-heart {
+      position: absolute;
+      color: var(--rose);
+      opacity: 0.52;
+      font-size: 26px;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .heart-one {
+      top: 8%;
+      left: 5%;
+    }
+
+    .heart-two {
+      right: 1%;
+      top: 18%;
+      color: #aaa1d1;
+      font-size: 20px;
+      animation-delay: 1.5s;
+    }
+
+    .heart-three {
+      bottom: 6%;
+      left: 14%;
+      font-size: 17px;
+      animation-delay: 0.8s;
+    }
+
+    .section {
+      margin-top: 125px;
+    }
+
+    .section-heading {
+      max-width: 580px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(35px, 5vw, 52px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .reasons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .reason {
+      min-height: 190px;
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.58);
+      transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .reason:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 16px 35px rgba(105, 65, 82, 0.08);
+    }
+
+    .reason-icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 21px;
+      color: var(--rose-dark);
+      border-radius: 13px;
+      background: #fff0ed;
+      font-size: 20px;
+    }
+
+    .reason h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .reason p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .interactive {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 44px;
+      align-items: center;
+      padding: 56px;
+      overflow: hidden;
+      border-radius: 35px;
+      background: #3b303b;
+      box-shadow: 0 25px 60px rgba(56, 42, 57, 0.18);
+    }
+
+    .interactive .eyebrow {
+      color: #f3b4bc;
+    }
+
+    .interactive h2 {
+      margin-bottom: 15px;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+
+    .interactive-description {
+      max-width: 400px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.65;
+    }
+
+    .love-machine {
+      position: relative;
+      padding: 36px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    .message {
+      min-height: 57px;
+      margin: 0 auto 24px;
+      color: white;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      line-height: 1.25;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .message.changing {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    .counter {
+      margin-top: 17px;
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 12px;
+    }
+
+    .counter strong {
+      color: #f3b4bc;
+      font-size: 16px;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 92px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-heart {
+      color: var(--rose-dark);
+      font-size: 18px;
+    }
+
+    .burst-heart {
+      position: fixed;
+      z-index: 10;
+      pointer-events: none;
+      color: var(--rose);
+      font-size: 20px;
+      animation: burst 950ms ease-out forwards;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 22px;
+      bottom: 22px;
+      max-width: min(330px, calc(100% - 44px));
+      padding: 14px 17px;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 15px 35px rgba(84, 52, 68, 0.15);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 180ms ease, transform 180ms ease;
+      pointer-events: none;
+      font-size: 14px;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+      8% {
+        transform: scale(1.08);
+      }
+      17% {
+        transform: scale(1);
+      }
+      25% {
+        transform: scale(1.04);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+      }
+      50% {
+        transform: translateY(-17px) rotate(8deg);
+      }
+    }
+
+    @keyframes burst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(
+          calc(-50% + var(--x)),
+          calc(-50% + var(--y))
+        ) scale(1.5) rotate(var(--rotate));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .topbar {
+        margin-bottom: 42px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        min-height: auto;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      h1 {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .hero-text {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .actions {
+        justify-content: center;
+      }
+
+      .love-card {
+        min-height: 380px;
+      }
+
+      .reasons,
+      .interactive {
+        grid-template-columns: 1fr;
+      }
+
+      .interactive {
+        padding: 34px 25px;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 26px, 1160px);
+        padding-top: 17px;
+      }
+
+      .top-note {
+        display: none;
+      }
+
+      h1 {
+        font-size: clamp(50px, 16vw, 74px);
+      }
+
+      .hero-text {
+        font-size: 15px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .card-main {
+        padding: 38px 25px 32px;
+      }
+
+      .section {
+        margin-top: 85px;
+      }
+
+      .reason {
+        min-height: auto;
+      }
+
+      .love-machine {
+        padding: 27px 18px;
+      }
+
+      .message {
+        font-size: 21px;
+      }
+
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 65px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="logo" href="#">
+        <span class="logo-heart">♡</span>
+        <span>маленькая страница о большой любви</span>
+      </a>
+
+      <span class="top-note">сделано с теплом для Саши</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">особенный человек</div>
+
+        <h1>
+          Саша,<br />
+          ты моё <em>любимое</em> чудо.
+        </h1>
+
+        <p class="hero-text">
+          Здесь собраны маленькие напоминания о том, почему рядом с тобой
+          становится спокойнее, веселее и намного теплее.
+        </p>
+
+        <div class="actions">
+          <button class="button button-primary" id="loveButton">
+            <span>Подарить любовь&nbsp; ♥</span>
+          </button>
+
+          <button class="button button-secondary" id="surpriseButton">
+            Маленький сюрприз
+          </button>
+        </div>
+      </div>
+
+      <div class="love-card" aria-label="Романтическая карточка">
+        <span class="floating-heart heart-one">♡</span>
+        <span class="floating-heart heart-two">♡</span>
+        <span class="floating-heart heart-three">♡</span>
+
+        <div class="card-backdrop"></div>
+
+        <div class="card-main">
+          <div class="big-heart">♥</div>
+          <h2>Для Саши</h2>
+          <p>
+            Ты тот человек, с которым даже обычный день ощущается
+            немного особенным.
+          </p>
+          <span class="tiny-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">несколько причин</div>
+        <h2>Почему ты такая любимая</h2>
+        <p>
+          Не обязательно искать большую причину. Иногда всё складывается
+          из множества маленьких вещей.
+        </p>
+      </div>
+
+      <div class="reasons">
+        <article class="reason">
+          <div class="reason-icon">☼</div>
+          <h3>С тобой легко</h3>
+          <p>
+            Можно смеяться над глупостями, молчать рядом и всё равно чувствовать
+            себя на своём месте.
+          </p>
+        </article>
+
+        <article class="reason">
+          <div class="reason-icon">✦</div>
+          <h3>Ты вдохновляешь</h3>
+          <p>
+            Рядом с тобой хочется пробовать новое, замечать хорошее и становиться
+            чуть лучше каждый день.
+          </p>
+        </article>
+
+        <article class="reason">
+          <div class="reason-icon">♡</div>
+          <h3>Ты — это ты</h3>
+          <p>
+            Без сложных объяснений. Просто именно тебя хочется обнимать,
+            беречь и выбирать снова.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section interactive">
+      <div>
+        <div class="eyebrow">кнопка хорошего настроения</div>
+        <h2>Нажми, если нужен знак</h2>
+        <p class="interactive-description">
+          Иногда достаточно одного маленького сообщения, чтобы день стал
+          чуточку приятнее.
+        </p>
+      </div>
+
+      <div class="love-machine">
+        <p class="message" id="message">
+          Я просто хотел сказать: ты мне очень дорога.
+        </p>
+
+        <button class="button button-primary" id="messageButton">
+          Ещё один знак ♥
+        </button>
+
+        <div class="counter">
+          Любовь отправлена: <strong id="counter">0</strong> раз
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Сделано специально для Саши</span>
+      <span class="footer-heart">с любовью ♥</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const loveButton = document.getElementById("loveButton");
+    const surpriseButton = document.getElementById("surpriseButton");
+    const messageButton = document.getElementById("messageButton");
+    const messageElement = document.getElementById("message");
+    const counterElement = document.getElementById("counter");
+    const toast = document.getElementById("toast");
+
+    const messages = [
+      "Ты моё самое тёплое «как хорошо, что ты есть».",
+      "С тобой хочется сохранять каждый красивый момент.",
+      "Ты делаешь мои обычные дни особенными.",
+      "Если счастье можно обнять, то это была бы ты.",
+      "Мне очень нравится этот мир, когда ты в нём рядом.",
+      "Ты — моё любимое уведомление.",
+      "Спасибо, что ты есть именно такая.",
+      "Сегодня я снова выбрал бы тебя."
+    ];
+
+    let messageIndex = 0;
+    let loveCount = 0;
+    let toastTimer;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("visible");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, 2800);
+    }
+
+    function createHeartBurst(event) {
+      const amount = 13;
+
+      for (let i = 0; i < amount; i++) {
+        const heart = document.createElement("span");
+        heart.className = "burst-heart";
+        heart.textContent = Math.random() > 0.3 ? "♥" : "♡";
+
+        const x = (Math.random() - 0.5) * 210;
+        const y = -55 - Math.random() * 150;
+        const rotation = (Math.random() - 0.5) * 80;
+
+        heart.style.left = `${event.clientX}px`;
+        heart.style.top = `${event.clientY}px`;
+        heart.style.setProperty("--x", `${x}px`);
+        heart.style.setProperty("--y", `${y}px`);
+        heart.style.setProperty("--rotate", `${rotation}deg`);
+        heart.style.animationDelay = `${Math.random() * 100}ms`;
+        heart.style.fontSize = `${15 + Math.random() * 13}px`;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1100);
+      }
+    }
+
+    loveButton.addEventListener("click", (event) => {
+      createHeartBurst(event);
+      showToast("Любовь отправлена Саше ♥");
+    });
+
+    surpriseButton.addEventListener("click", () => {
+      const surprises = [
+        "Саша, ты прекрасна. Просто оставлю это здесь.",
+        "Сегодня отличный день, потому что в нём есть ты.",
+        "Тебе положены обнимашки. Много обнимашек.",
+        "Ты уже улыбнулась? Если нет — это официальная просьба.",
+        "Маленькое напоминание: тебя очень любят."
+      ];
+
+      const surprise =
+        surprises[Math.floor(Math.random() * surprises.length)];
+
+      showToast(surprise);
+    });
+
+    messageButton.addEventListener("click", (event) => {
+      messageElement.classList.add("changing");
+
+      setTimeout(() => {
+        messageIndex = (messageIndex + 1) % messages.length;
+        messageElement.textContent = messages[messageIndex];
+        messageElement.classList.remove("changing");
+      }, 160);
+
+      loveCount += 1;
+      counterElement.textContent = loveCount;
+      createHeartBurst(event);
+    });
+  </script>
+</body>
+</html>
